@@ -54,16 +54,17 @@ a{color:inherit}
 .hero{max-width:1240px;margin:0 auto;padding:56px 40px 24px 56px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;align-items:center}
 .h-panel{position:relative;z-index:2;background:var(--panel);border:1px solid rgba(255,42,98,.7);box-shadow:0 40px 80px rgba(0,0,0,.7);padding:44px;margin-right:-60px;display:flex;flex-direction:column;gap:20px}
 .h-kick{font:700 12px/1 var(--mono);letter-spacing:.32em;text-transform:uppercase;color:var(--rose);margin:0}
-h1{margin:0;overflow-wrap:anywhere;font:700 clamp(64px,9vw,128px)/.86 var(--title);letter-spacing:-.015em;text-transform:uppercase;color:var(--ink)}
+h1{margin:0;font:700 clamp(64px,9vw,128px)/.86 var(--title);letter-spacing:-.015em;text-transform:uppercase;color:var(--ink)}
 h1 span{display:block;color:var(--rose)}
 .h-lead{margin:0;font:400 15px/1.6 var(--mono);color:var(--ink);text-align:justify;hyphens:auto}
 .h-lead b{color:var(--rose2);font-weight:700}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tag{font:700 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--rose2);border:1px solid rgba(255,42,98,.7);padding:9px 12px}
-.h-mos{height:560px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;grid-template-areas:"g s" "g s" "o o";gap:6px}
-.h-mos div{position:relative;overflow:hidden;background:#000}
-.h-mos img{width:100%;height:100%;object-fit:cover;display:block}
-.h-mos .g{grid-area:g}.h-mos .s{grid-area:s}.h-mos .o{grid-area:o}
+.h-photo{position:relative;margin:0;height:640px;overflow:hidden;background:#000;border:1px solid var(--rose-line)}
+.h-photo img{width:100%;height:100%;object-fit:cover;object-position:45% 25%;display:block}
+.h-photo::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(rgba(11,10,16,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(11,10,16,.5) 1px,transparent 1px);background-size:3px 3px}
+.h-photo::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(90% 55% at 0% 100%,rgba(255,42,98,.32),transparent 65%),linear-gradient(180deg,rgba(11,10,16,.25),transparent 30%,transparent 62%,rgba(11,10,16,.8))}
+.h-photo .pill{z-index:2}
 .pill{position:absolute;right:10px;bottom:10px;font:700 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;background:rgba(11,10,16,.85);color:var(--ink);padding:6px 8px;border:1px solid var(--rose-line)}
 
 /* LISTE */
@@ -138,7 +139,7 @@ footer{border-top:1px solid var(--rose-line);margin-top:64px;padding:24px 40px 4
 @media (max-width:960px){
   .hero{grid-template-columns:1fr;padding:32px 20px 8px 28px}
   .h-panel{margin:0;padding:30px 22px;gap:16px}
-  .h-mos{height:300px;margin-top:6px;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr;grid-template-areas:"g s o"}
+  .h-photo{height:520px;margin-top:6px}
   main{padding:8px 20px 24px 28px}
   .pg-bar{padding:10px 16px 10px 28px;flex-direction:column;align-items:flex-start}
   .pg-nav{flex-wrap:nowrap;overflow-x:auto;max-width:100%;gap:0 18px;scrollbar-width:none}
@@ -148,7 +149,7 @@ footer{border-top:1px solid var(--rose-line);margin-top:64px;padding:24px 40px 4
 }
 @media (max-width:600px){
   h1{font-size:clamp(56px,17vw,84px)}
-  .h-mos{height:200px}
+  .h-photo{height:440px}
   .toggle{grid-template-columns:34px minmax(0,1fr) 36px;gap:10px;padding:18px 0}
   .chev{width:36px;height:36px}
   .sheet{padding:26px 18px 18px 22px;font-size:14px}
@@ -185,11 +186,10 @@ footer{border-top:1px solid var(--rose-line);margin-top:64px;padding:24px 40px 4
       <span class="tag">Affiche</span><span class="tag">Illustration</span><span class="tag">Illustration IA</span><span class="tag">Typographie</span><span class="tag">Retouche photo</span><span class="tag">Édition</span><span class="tag">Motion design</span><span class="tag">Toulouse</span>
     </div>
   </div>
-  <div class="h-mos" aria-hidden="true">
-    <div class="g"><img src="/img/garorock-2025/4-m.webp" alt=""><span class="pill">Garorock</span></div>
-    <div class="s"><img src="img/typo-slide-impact-fissuree.jpg" alt=""><span class="pill">Slide</span></div>
-    <div class="o"><img src="img/typo-go-johnny-go-flammes-thrasher.jpg" alt=""><span class="pill">Go Johnny Go</span></div>
-  </div>
+  <figure class="h-photo">
+    <img src="img/aline-taureau-affichiste-illustratrice-toulouse.jpg" alt="Aline Taureau, affichiste et illustratrice à Toulouse, au travail sur son ordinateur" fetchpriority="high">
+    <figcaption class="pill">Aline Taureau · Toulouse</figcaption>
+  </figure>
 </section>
 
 <main lang="fr">
